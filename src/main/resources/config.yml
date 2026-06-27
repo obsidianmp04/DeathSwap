@@ -1,0 +1,112 @@
+# =====================================================================
+#  DeathSwap - Configuration
+#  Auteur : obsidianmp
+# =====================================================================
+
+# Nombre minimum de joueurs requis pour demarrer une partie.
+min-players: 2
+
+# Monde cible dans lequel se deroule la partie.
+# Laisse vide ("") pour utiliser le monde du joueur qui lance /deathswap start.
+world: ""
+
+# ---------------------------------------------------------------------
+#  Mise en place des joueurs au demarrage
+# ---------------------------------------------------------------------
+# Rayon (en blocs) autour du centre dans lequel les joueurs sont disperses
+# de facon aleatoire au demarrage de la partie. Mettre 0 pour ne pas
+# disperser (les joueurs gardent leur position courante).
+spread-radius: 200
+
+# ---------------------------------------------------------------------
+#  Compte a rebours avant le debut de la partie (en secondes).
+# ---------------------------------------------------------------------
+start-countdown: 10
+
+# ---------------------------------------------------------------------
+#  Intervalle entre deux echanges de positions (swaps), en secondes.
+# ---------------------------------------------------------------------
+swap-interval: 180
+
+# Randomisation de l'intervalle : si active, l'intervalle de chaque swap
+# est tire aleatoirement entre min et max (en secondes).
+randomize:
+  enabled: false
+  min: 120
+  max: 240
+
+# ---------------------------------------------------------------------
+#  Reduction progressive de l'intervalle (mort subite douce).
+#  A chaque swap effectue, l'intervalle est reduit de "step" secondes
+#  jusqu'a atteindre "min-interval". Utile pour accelerer la fin de partie.
+# ---------------------------------------------------------------------
+progressive-reduction:
+  enabled: true
+  # Secondes retirees apres chaque swap.
+  step: 15
+  # Intervalle minimum (en secondes) que l'on ne descend jamais en dessous.
+  min-interval: 30
+
+# ---------------------------------------------------------------------
+#  Avertissements (titres + sons) avant chaque swap.
+#  Liste des secondes restantes auxquelles un avertissement est envoye.
+# ---------------------------------------------------------------------
+warnings: [10, 5, 3, 2, 1]
+
+# Son joue lors d'un avertissement (nom d'enum org.bukkit.Sound).
+sounds:
+  warning: BLOCK_NOTE_BLOCK_PLING
+  swap: ENTITY_ENDERMAN_TELEPORT
+
+# ---------------------------------------------------------------------
+#  Lobby / point de retour (rempli automatiquement par /deathswap setlobby).
+# ---------------------------------------------------------------------
+lobby:
+  set: false
+  world: ""
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+
+# ---------------------------------------------------------------------
+#  Messages (couleurs avec le code &). %nom% sont des variables.
+# ---------------------------------------------------------------------
+messages:
+  prefix: "&8[&bDeathSwap&8] &r"
+  no-permission: "&cTu n'as pas la permission d'utiliser cette commande."
+  players-only: "&cSeuls les joueurs peuvent utiliser cette commande."
+  unknown-command: "&cCommande inconnue. Utilise &e/ds status&c."
+  usage-header: "&b&lDeathSwap &7- commandes :"
+  joined: "&aTu as rejoint la file d'attente DeathSwap ! &7(%count% joueur(s))"
+  already-joined: "&eTu es deja dans la file d'attente."
+  left: "&7Tu as quitte la file d'attente DeathSwap."
+  not-in-queue: "&cTu n'es pas dans la file d'attente."
+  cannot-join-running: "&cUne partie est deja en cours, impossible de rejoindre."
+  broadcast-join: "&e%player% &7a rejoint la file ! &8(%count% joueur(s))"
+  broadcast-leave: "&e%player% &7a quitte la file. &8(%count% joueur(s))"
+  not-enough-players: "&cIl faut au moins &e%min%&c joueur(s) pour demarrer (actuellement %current%)."
+  already-running: "&cUne partie est deja en cours."
+  no-game-running: "&cAucune partie n'est en cours."
+  game-starting: "&aLa partie demarre dans &e%seconds%&a secondes !"
+  countdown: "&eDemarrage dans &c%seconds%&e..."
+  game-started: "&a&lLa partie DeathSwap commence ! Bonne chance !"
+  game-stopped: "&cLa partie a ete arretee par un administrateur."
+  swap-warning-title: "&c&lSWAP"
+  swap-warning-subtitle: "&eEchange dans &c%seconds%&e seconde(s) !"
+  swap-done: "&5&lSWAP ! &dVous avez tous echange de position !"
+  next-swap: "&7Prochain echange dans &e%seconds%&7 secondes."
+  player-died: "&c%player% &7est mort ! Il reste &e%remaining%&7 survivant(s)."
+  player-eliminated-self: "&cTu es mort ! Tu es maintenant spectateur."
+  player-quit-game: "&c%player% &7a quitte la partie et est elimine."
+  winner: "&6&l%player% remporte la partie DeathSwap !"
+  no-winner: "&7La partie est terminee sans vainqueur."
+  lobby-set: "&aLe lobby de retour a ete defini sur ta position actuelle."
+  lobby-teleport: "&7Tu as ete renvoye au lobby."
+  config-reloaded: "&aConfiguration rechargee avec succes."
+  reload-during-game: "&eConfiguration rechargee. La partie en cours continue avec les anciens reglages."
+  status-waiting: "&7Etat : &aEn attente &7- &e%count%&7 joueur(s) en file."
+  status-countdown: "&7Etat : &eCompte a rebours &7- demarrage imminent."
+  status-playing: "&7Etat : &aEn jeu &7- &e%alive%&7 survivant(s), prochain swap dans &e%seconds%&7s."
+  status-ending: "&7Etat : &cFin de partie."

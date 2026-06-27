@@ -1,0 +1,21 @@
+name: DeathSwap
+version: 1.0.0
+main: com.obsidianmp.deathswap.DeathSwapPlugin
+api-version: '1.20'
+author: obsidianmp
+description: Mini-jeu DeathSwap - echangez vos positions et piegez vos adversaires.
+
+commands:
+  deathswap:
+    description: Commande principale du mini-jeu DeathSwap.
+    aliases: [ds]
+    usage: |
+      /deathswap join|leave|start|stop|setlobby|status|reload
+
+permissions:
+  deathswap.play:
+    description: Permet de jouer au DeathSwap (join, leave, status).
+    default: true
+  deathswap.admin:
+    description: Permet d'administrer les parties (start, stop, setlobby, reload).
+    default: op
